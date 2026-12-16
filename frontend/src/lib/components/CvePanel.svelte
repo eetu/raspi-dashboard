@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { api, type CveResponse } from '$lib/api';
-	import { createResource } from '$lib/resource.svelte';
+	import { api, type CveResponse } from '#lib/api.ts';
+	import { createResource } from '#lib/resource.svelte.ts';
 
 	import Panel from './Panel.svelte';
 

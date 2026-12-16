@@ -1,9 +1,9 @@
 <script lang="ts">
-	import '$lib/styles/halo.css';
+	import '#lib/styles/halo.css';
 
+	import Wordmark from '#lib/components/Wordmark.svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Wordmark from '$lib/components/Wordmark.svelte';
 
 	let { children } = $props();
 
