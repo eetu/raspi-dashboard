@@ -1,42 +1,24 @@
-# sv
+# Frontend
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The web page is a SvelteKit app, built to static files that the backend serves. Run
+`yarn validate` after a change. It checks the types, the lint rules and the formatting.
 
-## Creating a project
+## Icons
 
-If you're seeing this, you've probably already done this step. Congrats!
+The icons in `static/` let people add the page to the home screen of a phone. Two of
+them are drawn by hand:
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- `favicon.svg` fills the whole square. The browser icon and the ordinary app icons are
+  made from it.
+- `icon-maskable.svg` is the same drawing in the middle 60 % of the square, so Android
+  can cut the icon to any shape.
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.15.3 create --template minimal --types ts --no-install frontend
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+After editing either one, make the PNG files again and commit them:
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+brew install librsvg
+./scripts/gen-icons.sh
 ```
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`src/app.html` links to the icons, and `static/manifest.webmanifest` lists the sizes and
+the colours.
