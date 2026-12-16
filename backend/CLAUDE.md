@@ -22,5 +22,5 @@ Rust axum 0.8 — the family's `rust-axum` pattern (see that skill). Stateless:
 - beszel creds optional → `/api/metrics` reports unavailable rather than erroring.
 - trivy is file-based: read `last-scan.json`, request via the `scan-request` file
   handshake; report staleness computed against `TRIVY_STALE_HOURS`.
-- Tests: `tests/` integration with wiremock'd gatus/beszel; the spawned-binary
-  e2e crate lives at the workspace `e2e/`.
+- Tests: unit tests inline in each module (beszel against wiremock); the
+  spawned-binary e2e crate lives at the workspace `e2e/`.

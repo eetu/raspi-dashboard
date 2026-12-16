@@ -12,7 +12,10 @@ secret of its own**.
   backend. The backend trusts the injected `X-Auth-Request-User` /
   `X-Auth-Request-Email` headers and **requires them on every `/api/*` route**
   (401 if absent) as defense-in-depth against a request that bypassed the proxy
-  on the loopback port. These headers are PII and are **never logged**.
+  on the loopback port. Only their presence is checked, so anyone who can reach
+  the port directly can forge them. The port must stay on loopback: the deploy
+  sets `DASHBOARD_BIND=127.0.0.1:3007`, while the default in the binary and the
+  image is `0.0.0.0:3007`. These headers are PII and are **never logged**.
 - **No own login / session / cookie / Kanidm client.** There is no `SESSION_KEY`,
   no signed cookie, no OIDC flow in the binary. Removing that surface is the
   point of sitting behind the forward-auth edge.
@@ -21,9 +24,10 @@ secret of its own**.
 
 ## Unauthenticated surface
 
-- **`GET /status`** is intentionally auth-free (booleans + version only, no
-  secrets) so gatus can probe liveness. It is served on a Traefik monitor router
-  that bypasses oauth2-proxy; everything else on the host stays gated.
+- **`GET /status`** is intentionally auth-free (booleans, version and scan age
+  only, no secrets) so a monitor can probe liveness on the loopback port. The
+  public host has no route that bypasses oauth2-proxy, so from outside `/status`
+  is gated like everything else.
 
 ## Upstream credentials
 
@@ -42,8 +46,10 @@ secret of its own**.
 
 ## Hardening
 
-- **CSP** set in-code on every response (same-origin except Google Fonts; no
-  inline scripts, `frame-ancestors 'none'`, `object-src 'none'`). HSTS /
+- **CSP** set in-code on every response (same-origin except Google Fonts,
+  `frame-ancestors 'none'`, `object-src 'none'`). The only inline scripts allowed
+  are those in the built `index.html`, by hash computed at boot. Inline styles
+  are allowed. HSTS /
   X-Frame-Options / X-Content-Type-Options are Traefik's job.
 - **Static file serving** resolves the requested path and rejects anything that
   escapes `STATIC_DIR` after canonicalisation (path-traversal guard); unmatched
