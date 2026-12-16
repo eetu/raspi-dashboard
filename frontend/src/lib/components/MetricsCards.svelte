@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { api, type MetricsResponse, type SystemMetrics } from '$lib/api';
-	import { createResource } from '$lib/resource.svelte';
+	import { api, type MetricsResponse, type SystemMetrics } from '#lib/api.ts';
+	import { createResource } from '#lib/resource.svelte.ts';
 
 	import Panel from './Panel.svelte';
 
@@ -102,9 +102,9 @@
 										{#if n !== null}
 											<div class="pct">
 												<span class="val">{n.toFixed(1)}%</span>
-												<span class="bar"
-													><span style="width:{Math.max(0, Math.min(100, n))}%"></span></span
-												>
+												<span class="bar">
+													<span style="width:{Math.max(0, Math.min(100, n))}%"></span>
+												</span>
 											</div>
 										{/if}
 									</td>

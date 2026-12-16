@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
-	import { api, type HealthEntry, type HealthResponse } from '$lib/api';
-	import { createResource } from '$lib/resource.svelte';
+	import { api, type HealthEntry, type HealthResponse } from '#lib/api.ts';
+	import { createResource } from '#lib/resource.svelte.ts';
 
 	import Panel from './Panel.svelte';
 
