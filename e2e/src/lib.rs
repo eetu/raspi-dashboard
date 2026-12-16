@@ -140,14 +140,15 @@ fn free_port() -> anyhow::Result<u16> {
     Ok(l.local_addr()?.port())
 }
 
-/// The product binary sits next to the test binary's `deps/` dir.
+/// The binary is in `target/<profile>/`, some levels above the test executable. Cargo
+/// versions differ in how many: the executable is in `deps/` or in
+/// `build/<package>/<hash>/out/`.
 fn bin_path() -> PathBuf {
-    let mut p = std::env::current_exe().expect("current_exe");
-    p.pop(); // remove test exe name
-    if p.ends_with("deps") {
-        p.pop();
-    }
-    p.join("raspi-dashboard-backend")
+    let exe = std::env::current_exe().expect("current_exe");
+    exe.ancestors()
+        .map(|dir| dir.join("raspi-dashboard-backend"))
+        .find(|p| p.is_file())
+        .unwrap_or_else(|| panic!("run `cargo build -p raspi-dashboard-backend` first"))
 }
 
 fn sample_gatus() -> serde_json::Value {
